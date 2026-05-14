@@ -1,0 +1,189 @@
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #e8ecf1;
+}
+
+/* ========== 顶部栏 ========== */
+.chat-topbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  flex-shrink: 0;
+  min-height: 50px;
+  gap: 8px;
+}
+
+.topbar-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.topbar-online {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-nickname {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.topbar-logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.topbar-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ========== 主体区域 ========== */
+.chat-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ========== 左侧边栏（房间 + 在线用户） ========== */
+.sidebar {
+  width: 280px;
+  background: #fff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #e9ecef;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ========== 消息区域 ========== */
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: #f5f6fa;
+  position: relative;
+}
+
+.compress-hint {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  z-index: 10;
+  animation: fadeInOut 0.3s ease;
+}
+
+@keyframes fadeInOut {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ========== 连接状态提示条 ========== */
+.status-bar {
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.status-connecting { background: #fff3cd; color: #856404; }
+.status-reconnecting { background: #ffeaa7; color: #856404; animation: pulse 1.5s infinite; }
+.status-error { background: #f8d7da; color: #721c24; }
+
+.status-retry-btn {
+  background: #721c24;
+  color: #fff;
+  border: none;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ========== 响应式：768px 以下移动端 ========== */
+@media (max-width: 768px) {
+  .topbar-menu-btn {
+    display: block;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+  }
+
+  /* 侧边栏改为 Drawer 浮层 */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    height: 100%;
+    z-index: 100;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+    transition: left 0.3s ease;
+  }
+
+  .sidebar--show {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 99;
+  }
+}
